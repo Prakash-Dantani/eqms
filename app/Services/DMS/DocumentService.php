@@ -39,6 +39,7 @@ class DocumentService
             'documentType',
             'category',
             'department',
+            'documentWorkflow'
         ])
             ->latest('id')
             ->paginate(10);
@@ -59,6 +60,7 @@ class DocumentService
             'category',
             'department',
             'documentData',
+            'currentVersion',
         ])->findOrFail($id);
     }
 
@@ -195,6 +197,9 @@ class DocumentService
                 'current_status'     => 'Draft'
             ]);
 
+            app(DocumentWorkflowService::class)
+                ->create($document);
+
             // Audit Log
             $this->createAuditLog(
                 $document->id,
@@ -326,6 +331,12 @@ class DocumentService
 
             );
 
+            app(DocumentWorkflowService::class)
+                ->moveNext($document);
+
+            // app(DocumentWorkflowService::class)
+            //     ->movePrevious($document);
+
             DB::commit();
 
             return $document->fresh(['currentVersion']);
@@ -407,6 +418,19 @@ class DocumentService
             'current_status' => 'Draft',
             'created_by'       => Auth::id(),
         ]);
+
+        app(DocumentVersionService::class)
+            ->createInitialVersion($document);
+
+        app(DocumentWorkflowService::class)
+            ->create($document);
+
+        app(DocumentAuditService::class)
+            ->log(
+                $document,
+                'Document Created',
+                'Draft Created'
+            );
     }
 
 
@@ -456,9 +480,9 @@ class DocumentService
 
     private function storeAttachment(DocumentVersion $version, $file): void
     {
+        // dd('PRAKASH');
         $path = $file->store('documents', 'public');
-
-        DocumentAttachment::create([
+        $documentInsert = [
 
             'document_version_id' => $version->id,
 
@@ -472,9 +496,12 @@ class DocumentService
 
             'mime_type' => $file->getMimeType(),
 
-            'uploaded_by' => Auth::id()
+            'uploaded_by' => Auth::id(),
 
-        ]);
+            // 'updated_by' => date('Y-m-d h:i:s')
+
+        ];
+        DocumentAttachment::create($documentInsert);
     }
 
     private function createAuditLog(

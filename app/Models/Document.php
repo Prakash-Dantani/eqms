@@ -64,6 +64,11 @@ class Document extends Model
         return $this->belongsTo(Workflow::class);
     }
 
+    public function documentWorkflow()
+    {
+        return $this->hasOne(DocumentWorkflow::class);
+    }
+
     public function currentVersion()
     {
         return $this->belongsTo(DocumentVersion::class, 'current_version_id');

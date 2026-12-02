@@ -40,17 +40,62 @@
 
             </a>
 
-            <button type="submit" class="btn btn-success">
+
+            <button type="submit" class="btn btn-warning">
 
                 <i class="bi bi-check-circle"></i>
 
-                Save Document
+                Update Document
 
             </button>
 
         </div>
 
     </form>
+
+    <div class="mt-4 d-flex justify-content-end gap-2">
+
+        <form action="{{ route('documents.approve',$document->id) }}" method="POST">
+
+            @csrf
+
+            <button class="btn btn-success">
+
+                Approve
+
+            </button>
+
+        </form>
+
+        <form action="{{ route('documents.reject',$document->id) }}" method="POST">
+
+            @csrf
+
+            <button class="btn btn-danger">
+
+                Reject
+
+            </button>
+
+        </form>
+
+
+        @if($document->status == 'Draft')
+
+        <form method="POST" action="{{ route('documents.submit',$document->id) }}">
+
+            @csrf
+
+            <button class="btn btn-primary">
+
+                Submit For Review
+
+            </button>
+
+        </form>
+
+        @endif
+    </div>
 
 </x-app-layout>
 @include('components.ckeditor')

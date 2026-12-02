@@ -82,6 +82,12 @@ class WorkflowStep extends Model
         return $this->hasMany(WorkflowHistory::class, 'workflow_step_id');
     }
 
+
+    public function documentWorkflows()
+    {
+        return $this->hasMany(DocumentWorkflow::class, 'current_step_id');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Query Scopes

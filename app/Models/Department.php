@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ class Department extends Model
         'department_name',
         'department_code',
         'status',
+        'description'
     ];
 
     /**
@@ -36,5 +38,4 @@ class Department extends Model
     {
         return $this->hasMany(Document::class);
     }
-
 }

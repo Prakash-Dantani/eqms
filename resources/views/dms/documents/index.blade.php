@@ -83,33 +83,13 @@
                                     <td>{{ $document->version }}</td>
 
                                     <td>
-
-                                        @switch($document->status)
-
-                                        @case('Approved')
-                                        <span class="badge bg-success">
-                                            Approved
-                                        </span>
-                                        @break
-
-                                        @case('Rejected')
-                                        <span class="badge bg-danger">
-                                            Rejected
-                                        </span>
-                                        @break
-
-                                        @case('Pending Review')
+                                        @if(is_null($document->current_status) || $document->current_status == 'Draft')
+                                        <span class="badge bg-secondary"> Draft </span>
+                                        @else
                                         <span class="badge bg-warning">
-                                            Pending Review
+                                            {{$document->current_status}}
                                         </span>
-                                        @break
-
-                                        @default
-                                        <span class="badge bg-secondary">
-                                            {{ $document->status }}
-                                        </span>
-
-                                        @endswitch
+                                        @endif
 
                                     </td>
 
@@ -135,6 +115,15 @@
 
                                         </a>
 
+                                        <!-- <a href="{{ route('document-review',$document->id) }}"
+                                            class="btn btn-sm btn-secondary">
+                                            <i class="bi bi-eye"></i> Review
+                                        </a> -->
+
+                                        <a href="{{ route('documents.pdf',$document->id) }}"
+                                            class="btn btn-sm btn-info">
+                                            PDF
+                                        </a>
 
                                     </td>
 
@@ -172,21 +161,21 @@
 
 </x-app-layout>
 <script>
-    $(document).ready(function() {
+$(document).ready(function() {
 
-        $('#documentTable').DataTable({
-            responsive: true,
-            pageLength: 10,
-            autoWidth: false,
-            ordering: true,
-            searching: true,
-            info: true,
-            lengthChange: true,
-            language: {
-                search: "",
-                searchPlaceholder: "Search documents..."
-            }
-        });
-
+    $('#documentTable').DataTable({
+        responsive: true,
+        pageLength: 10,
+        autoWidth: false,
+        ordering: true,
+        searching: true,
+        info: true,
+        lengthChange: true,
+        language: {
+            search: "",
+            searchPlaceholder: "Search documents..."
+        }
     });
+
+});
 </script>

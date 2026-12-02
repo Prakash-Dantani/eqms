@@ -7,6 +7,8 @@ use App\Services\DMS\DocumentService;
 use App\Services\DMS\DocumentVersionService;
 use Illuminate\Http\Request;
 use App\Models\Document;
+use App\Services\DMS\DocumentWorkflowService;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 
 class DocumentController extends Controller
@@ -14,11 +16,13 @@ class DocumentController extends Controller
 
     private $service;
     private $documentVersionService;
+    private $workflowService;
 
-    public function __construct(DocumentService $service, DocumentVersionService $documentVersionService)
+    public function __construct(DocumentService $service, DocumentVersionService $documentVersionService, DocumentWorkflowService $workflowService)
     {
         $this->service = $service;
         $this->documentVersionService = $documentVersionService;
+        $this->workflowService = $workflowService;
     }
 
     public function index()
@@ -117,4 +121,52 @@ class DocumentController extends Controller
 
 
     public function destroy($id) {}
+
+    public function approve($id)
+    {
+        $document = $this->service->find($id);
+
+        $this->workflowService->moveNext($document);
+
+        return back()->with('success', 'Approved Successfully');
+    }
+
+    public function reject($id)
+    {
+        $document = $this->service->find($id);
+
+        $this->workflowService->movePrevious($document);
+
+        return back()->with('success', 'Rejected Successfully');
+    }
+
+    public function submit($id)
+    {
+        $document = $this->service->find($id);
+
+        $this->workflowService->moveNext($document);
+
+        return redirect()
+            ->route('documents.index')
+            ->with('success', 'Document submitted for review.');
+    }
+
+    public function review($id)
+    {
+        $document = $this->service->getById($id);
+
+        return view('dms.documents.review', compact('document'));
+    }
+
+    public function downloadPdf($id)
+    {
+        $document = $this->service->getById($id);
+
+        $pdf = Pdf::loadView(
+            'dms.documents.pdf',
+            compact('document')
+        );
+
+        return $pdf->download($document->document_no . '.pdf');
+    }
 }

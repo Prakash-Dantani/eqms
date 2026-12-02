@@ -23,19 +23,21 @@ class DocumentAttachment extends Model
 
         'mime_type',
 
-        'uploaded_by'
+        'uploaded_by',
+        'updated_by',
+        'updated_at'
 
     ];
 
-    protected $casts = [
+    // protected $casts = [
 
-        'file_size' => 'integer',
+    //     'file_size' => 'integer',
 
-        'created_at' => 'datetime',
+    //     'created_at' => 'datetime',
 
-        'updated_at' => 'datetime',
+    //     // 'updated_at' => 'datetime',
 
-    ];
+    // ];
 
     /*
     |--------------------------------------------------------------------------
