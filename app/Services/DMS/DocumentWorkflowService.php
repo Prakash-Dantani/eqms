@@ -6,9 +6,23 @@ use App\Models\Document;
 use App\Models\DocumentWorkflow;
 use App\Models\Workflow;
 use App\Models\WorkflowStep;
+use Illuminate\Support\Facades\DB;
+use App\Services\DMS\DocumentService;
+use App\Services\DMS\AuditLogService;
+
+
+
 
 class DocumentWorkflowService
 {
+    protected DocumentService $documentService;
+    protected AuditLogService $auditLogService;
+
+    public function __construct(DocumentService $documentService, AuditLogService $auditLogService)
+    {
+        $this->documentService = $documentService;
+        $this->auditLogService = $auditLogService;
+    }
     /**
      * Create workflow after document creation.
      */
@@ -43,40 +57,58 @@ class DocumentWorkflowService
      */
     public function moveNext(Document $document): void
     {
-        $workflow = $document->workflow;
-        $documentWorkflow = $document->documentWorkflow;
+        DB::beginTransaction();
+        try {
+            $workflow = $document->workflow;
+            $documentWorkflow = $document->documentWorkflow;
 
-        // echo "<pre>";
-        // dd($workflow->toArray());
-        $next = WorkflowStep::where('workflow_id', $workflow->id)
-            ->where(
-                'step_no',
-                '>',
-                $documentWorkflow->current_step_id
-            )
-            ->orderBy('step_no')
-            ->first();
-        // dd($next);
-        if (!$next) {
-            return;
+            // echo "<pre>";
+            // dd($workflow->toArray());
+            $next = WorkflowStep::where('workflow_id', $workflow->id)
+                ->where(
+                    'step_no',
+                    '>',
+                    $documentWorkflow->current_step_id
+                )
+                ->orderBy('step_no')
+                ->first();
+            // dd($next);
+            if (!$next) {
+                return;
+            }
+
+            $documentWorkflow->update([
+
+                'current_step_id' => $next->id,
+
+                'status_name' => $next->step_name,
+                'status' => $next->step_no,
+
+                'assigned_to' => null
+
+            ]);
+
+            $document->update([
+                'current_step_id' => $next->id,
+                'current_status' => $next->step_name,
+
+            ]);
+
+            // Audit
+            $version = $document->currentVersion;
+            $this->auditLogService->createAuditLog(
+                $document->id,
+                $version->id,
+                'Forward Next',
+                'Document Forwarded Next.'
+            );
+            DB::commit();
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+
+            throw $e;
         }
-
-        $documentWorkflow->update([
-
-            'current_step_id' => $next->id,
-
-            'status_name' => $next->step_name,
-            'status' => $next->step_no,
-
-            'assigned_to' => null
-
-        ]);
-
-        $document->update([
-            'current_step_id' => $next->id,
-            'current_status' => $next->step_name,
-
-        ]);
     }
 
 
@@ -85,30 +117,59 @@ class DocumentWorkflowService
      */
     public function movePrevious(Document $document): void
     {
-        $workflow = $document->workflow;
+        DB::beginTransaction();
+        try {
+            $workflow = $document->workflow;
+            $documentWorkflow = $document->documentWorkflow;
 
-        $previous = WorkflowStep::where('workflow_id', $workflow->workflow_id)
-            ->where(
-                'step_no',
-                '<',
-                $workflow->currentStep->step_no
-            )
-            ->orderByDesc('step_no')
-            ->first();
 
-        if (!$previous) {
-            return;
+            $previous = WorkflowStep::where('workflow_id', $workflow->id)
+                ->where(
+                    'step_no',
+                    '<',
+                    $documentWorkflow->current_step_id
+                )
+                ->orderByDesc('step_no')
+                ->first();
+
+
+            if (!$previous) {
+                return;
+            }
+
+            $documentWorkflow->update([
+
+                'current_step_id' => $previous->id,
+
+                'status_name' => $previous->step_name,
+                'status' => $previous->step_no,
+
+                'assigned_to' => null
+
+            ]);
+
+            $document->update([
+                'current_step_id' => $previous->id,
+                'current_status' => $previous->step_name,
+
+            ]);
+
+
+            $version = $document->currentVersion;
+            $this->auditLogService->createAuditLog(
+                $document->id,
+                $version->id,
+                'Forward Back',
+                'Document Forwarded Back.'
+            );
+
+            DB::commit();
+        } catch (\Exception $e) {
+            dd($e);
+            DB::rollBack();
+
+            throw $e;
         }
-
-        $workflow->update([
-
-            'current_step_id' => $previous->id,
-
-            'status' => $previous->step_name,
-
-            'assigned_to' => null
-
-        ]);
     }
 
     /**

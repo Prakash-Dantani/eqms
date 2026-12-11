@@ -95,6 +95,13 @@
         </form>
 
         @endif
+
+        <a href="{{ route('documents.stamp.create', $document->id) }}" class="btn btn-primary">
+
+            <i class="bi bi-stamp"></i>
+            Approve & Apply Stamp
+
+        </a>
     </div>
 
 </x-app-layout>

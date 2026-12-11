@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DMS\DocumentCategoryController;
 use App\Http\Controllers\DMS\DocumentTypeController;
 use App\Http\Controllers\DMS\DepartmentController;
+use App\Http\Controllers\StampMasterController;
+use App\Http\Controllers\DocumentStampController;
+
 
 
 
@@ -62,6 +65,21 @@ Route::middleware(['auth'])->group(function () {
             'loaded_extensions' => get_loaded_extensions(),
         ];
     });
+
+
+    Route::resource('stamps', StampMasterController::class)
+        ->except(['show']);
+
+    Route::prefix('documents/{document}/stamp')
+        ->name('documents.stamp.')
+        ->controller(DocumentStampController::class)
+        ->group(function () {
+            Route::get('/', 'create')->name('create');
+            Route::post('/preview', 'preview')->name('preview');
+            Route::post('/apply', 'store')->name('store');
+
+            Route::get('/{application}/pdf', 'showPdf')->name('pdf');
+        });
 });
 
 // Route::middleware(['auth'])->prefix('dms')->name('dms.')->group(function () {

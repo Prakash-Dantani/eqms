@@ -8,35 +8,23 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class DocumentAuditLog extends Model
 {
     use HasFactory;
+    protected $table = 'document_audit_logs';
 
     protected $fillable = [
-
         'document_id',
-
         'document_version_id',
-
         'action',
-
         'performed_by',
-
         'remarks',
-
         'ip_address',
-
         'browser',
-
         'operating_system',
-
         'device_type'
-
     ];
 
     protected $casts = [
-
         'created_at' => 'datetime',
-
         'updated_at' => 'datetime',
-
     ];
 
     /*

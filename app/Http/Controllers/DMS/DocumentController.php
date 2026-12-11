@@ -29,6 +29,15 @@ class DocumentController extends Controller
     {
         $documents = $this->service->getAll();
 
+        // return view('dms.documents.index', compact('documents'))->with(
+        //     'success',
+        //     'Document List Open successfully.'
+        // );
+
+        // session()->now('success', 'Document List Open successfully.');
+        // SessionMessage('success', 'Document List Open successfully.');
+
+
         return view('dms.documents.index', compact('documents'));
     }
 
@@ -106,6 +115,9 @@ class DocumentController extends Controller
         $this->documentVersionService
             ->createOrUpdateVersion($document, $request);
 
+        $this->service->update($request, $document, $id);
+
+
         return redirect()
             ->route('documents.index')
             ->with('success', 'Document updated successfully.');
@@ -128,7 +140,10 @@ class DocumentController extends Controller
 
         $this->workflowService->moveNext($document);
 
-        return back()->with('success', 'Approved Successfully');
+        // return back()->with('success', 'Approved Successfully');
+        return redirect()
+            ->route('documents.index')
+            ->with('success', 'Document approved successfully.');
     }
 
     public function reject($id)
@@ -137,7 +152,10 @@ class DocumentController extends Controller
 
         $this->workflowService->movePrevious($document);
 
-        return back()->with('success', 'Rejected Successfully');
+        // return back()->with('success', 'Rejected Successfully');
+        return redirect()
+            ->route('documents.index')
+            ->with('success', 'Document rejected successfully.');
     }
 
     public function submit($id)

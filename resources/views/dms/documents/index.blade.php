@@ -1,5 +1,4 @@
 <x-app-layout>
-
     <div class="page-header">
 
         <div>
@@ -161,21 +160,21 @@
 
 </x-app-layout>
 <script>
-$(document).ready(function() {
+    $(document).ready(function() {
 
-    $('#documentTable').DataTable({
-        responsive: true,
-        pageLength: 10,
-        autoWidth: false,
-        ordering: true,
-        searching: true,
-        info: true,
-        lengthChange: true,
-        language: {
-            search: "",
-            searchPlaceholder: "Search documents..."
-        }
+        $('#documentTable').DataTable({
+            responsive: true,
+            pageLength: 10,
+            autoWidth: false,
+            ordering: true,
+            searching: true,
+            info: true,
+            lengthChange: true,
+            language: {
+                search: "",
+                searchPlaceholder: "Search documents..."
+            }
+        });
+
     });
-
-});
 </script>

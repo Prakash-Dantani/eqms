@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class DocumentVersion extends Model
 {
     use HasFactory;
-
+    protected $table = "document_versions";
     protected $fillable = [
 
         'document_id',

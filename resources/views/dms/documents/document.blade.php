@@ -95,6 +95,23 @@
         </form>
 
         @endif
+
+        <a href="{{ route('documents.stamp.create', $document->id) }}" class="btn btn-primary">
+
+            <i class="bi bi-stamp"></i>
+            Apply Stamp
+
+        </a>
+
+        {{-- <a href="{{ route('documents.stamp.pdf', [
+                    'document' => $document->id,
+                    'application' => $application->id
+                    ]) }}" target="_blank" class="btn btn-success">
+
+        <i class="bi bi-file-pdf"></i>
+        View Stamped PDF
+
+        </a> --}}
     </div>
 
 </x-app-layout>

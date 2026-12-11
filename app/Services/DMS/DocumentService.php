@@ -16,19 +16,18 @@ use App\Models\DocumentVersion;
 use App\Models\DocumentAuditLog;
 use Illuminate\Support\Facades\Auth;
 use App\Services\DMS\DocumentVersionService;
-// use App\Services\DMS\DocumentAuditService;
 
 class DocumentService
 {
     protected DocumentVersionService $versionService;
-    // protected DocumentAuditService $auditService;
+    private DocumentAuditLog $documentAuditLogService;
 
     public function __construct(
         DocumentVersionService $versionService,
-        // DocumentAuditService $auditService
+        DocumentAuditLog $documentAuditLogService
     ) {
         $this->versionService = $versionService;
-        // $this->auditService   = $auditService;
+        $this->documentAuditLogService   = $documentAuditLogService;
     }
     /**
      * Get all documents
@@ -268,7 +267,7 @@ class DocumentService
     }
     */
 
-    public function update(Request $request, int $id): Document
+    public function update(Request $request, Document $document, int $id): Document
     {
         DB::beginTransaction();
 
@@ -287,23 +286,23 @@ class DocumentService
 
             $version->update([
 
-                'title'             => $request->title,
+                'title'             => $document->title,
 
-                'document_type_id'  => $request->document_type_id,
+                'document_type_id'  => $document->document_type_id,
 
-                'category_id'       => $request->category_id,
+                'category_id'       => $document->category_id,
 
-                'department_id'     => $request->department_id,
+                'department_id'     => $document->department_id,
 
-                'owner_id'          => $request->owner,
+                'owner_id'          => $document->owner_id,
 
                 'html_content'      => $request->description,
 
-                'effective_date'    => $request->effective_date,
+                'effective_date'    => $document->effective_date,
 
-                'review_date'       => $request->review_date,
+                'review_date'       => $document->review_date,
 
-                'expiry_date'       => $request->expiry_date,
+                'expiry_date'       => $document->expiry_date,
 
                 'updated_by'        => Auth::id(),
 
@@ -331,8 +330,8 @@ class DocumentService
 
             );
 
-            app(DocumentWorkflowService::class)
-                ->moveNext($document);
+            // app(DocumentWorkflowService::class)
+            //     ->moveNext($document);
 
             // app(DocumentWorkflowService::class)
             //     ->movePrevious($document);
