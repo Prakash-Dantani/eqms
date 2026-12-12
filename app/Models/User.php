@@ -46,4 +46,94 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | User Roles
+    |--------------------------------------------------------------------------
+    */
+
+    public function roles()
+    {
+        return $this->belongsToMany(
+            Role::class,
+            'user_roles',
+            'user_id',
+            'role_id'
+        );
+    }
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Check User Role
+    |--------------------------------------------------------------------------
+    */
+
+    public function hasRole($roleName)
+    {
+
+        return $this->roles()
+            ->where('role_name', $roleName)
+            ->exists();
+    }
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Check Permission
+    |--------------------------------------------------------------------------
+    */
+
+    /* public function hasPermission($permissionName)
+    {
+
+        return $this->roles()
+            ->whereHas(
+                'permissions',
+                function ($query) use ($permissionName) {
+
+                    $query->where(
+                        'permission_name',
+                        $permissionName
+                    );
+                }
+            )
+            ->exists();
+    } */
+
+    public function hasPermission($permissionName)
+    {
+
+        return $this->roles
+            ->flatMap(function ($role) {
+
+                return $role->permissions;
+            })
+            ->contains(
+                'permission_name',
+                $permissionName
+            );
+    }
+
+
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Get All Permissions
+    |--------------------------------------------------------------------------
+    */
+
+    public function permissions()
+    {
+        return Permission::query()
+            ->whereHas('roles', function ($query) {
+                $query->whereHas('users', function ($q) {
+                    $q->where('users.id', $this->id);
+                });
+            });
+    }
 }

@@ -3,11 +3,17 @@
 use App\Http\Controllers\DMS\DocumentController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\DMS\DocumentCategoryController;
 use App\Http\Controllers\DMS\DocumentTypeController;
 use App\Http\Controllers\DMS\DepartmentController;
 use App\Http\Controllers\StampMasterController;
 use App\Http\Controllers\DocumentStampController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\UserRoleController;
+
+
 
 
 
@@ -15,6 +21,138 @@ use App\Http\Controllers\DocumentStampController;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::middleware([
+    'auth'
+])->group(function () {
+
+
+
+    Route::resource(
+        'roles',
+        RoleController::class
+    )
+        ->middleware(
+            'permission:role.manage'
+        );
+
+
+
+    Route::resource(
+        'permissions',
+        PermissionController::class
+    )
+        ->middleware(
+            'permission:permission.manage'
+        );
+
+
+
+    Route::middleware(['auth'])->group(function () {
+
+        Route::resource(
+            'roles',
+            RoleController::class
+        );
+
+
+        Route::get(
+            'roles/{id}/permissions',
+            [
+                RoleController::class,
+                'permissions'
+            ]
+        )
+            ->name('roles.permissions');
+
+
+        Route::post(
+            'roles/{id}/permissions',
+            [
+                RoleController::class,
+                'assignPermissions'
+            ]
+        )
+            ->name('roles.permissions.assign');
+
+
+        Route::post(
+            'roles/{id}/status',
+            [
+                RoleController::class,
+                'status'
+            ]
+        )
+            ->name('roles.status');
+    });
+
+    Route::get(
+        'user-roles',
+        [
+            UserRoleController::class,
+            'index'
+        ]
+    )
+        ->name('user-roles.index');
+
+
+
+
+    Route::get(
+        'user-roles/{id}/assign',
+        [
+            UserRoleController::class,
+            'assign'
+        ]
+    )
+        ->name('user-roles.assign');
+
+
+
+
+    Route::post(
+        'user-roles/{id}/assign',
+        [
+            UserRoleController::class,
+            'store'
+        ]
+    )
+        ->name('user-roles.store');
+
+
+
+
+    Route::delete(
+        'user-roles/{userId}/role/{roleId}',
+        [
+            UserRoleController::class,
+            'removeRole'
+        ]
+    )
+        ->name('user-roles.remove');
+
+
+
+
+
+    Route::get(
+        'user-roles/{id}/permissions',
+        [
+            UserRoleController::class,
+            'permissions'
+        ]
+    )
+        ->name('user-roles.permissions');
+});
+
+Route::get('/test-permission', function () {
+    /** @var \App\Models\User|null $user */
+    $user = Auth::user();
+
+    dd(
+        $user?->hasPermission('role.manage')
+    );
 });
 
 Route::get('/dashboard', function () {
@@ -55,6 +193,14 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/phpinfo-test', function () {
         phpinfo();
+    });
+
+    Route::get('/test-facade', function () {
+        dd(
+            class_exists(\Illuminate\Support\Facades\Route::class),
+            class_exists(\Illuminate\Support\Facades\Auth::class),
+            class_exists(\Illuminate\Support\Facades\DB::class)
+        );
     });
 
     Route::get('/check-php', function () {
