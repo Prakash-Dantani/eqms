@@ -3,11 +3,11 @@
     <div class="page-header">
 
         <div>
-            <h1 class="page-title">Role</h1>
+            <h1 class="page-title">User Roles</h1>
             <div>
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item">DMS</li>
-                    <li class="breadcrumb-item active">Role</li>
+                    <li class="breadcrumb-item active">User Roles</li>
                 </ol>
             </div>
         </div>
@@ -18,18 +18,12 @@
 
         <div class="card">
 
+
             <div class="card-header d-flex justify-content-between align-items-center">
 
                 <h5 class="mb-0">
-                    Role Management
+                    User Role Management
                 </h5>
-
-
-                <a href="{{ route('roles.create') }}" class="btn btn-success">
-                    <i class="bi bi-plus-circle"></i>
-                    Add Role
-                </a>
-
 
 
             </div>
@@ -39,9 +33,7 @@
             <div class="card-body">
 
 
-                {{-- Search --}}
-
-                <form method="GET" action="{{ route('roles.index') }}" class="mb-3">
+                <form method="GET" action="{{ route('user-roles.index') }}" class="mb-3">
 
 
                     <div class="row">
@@ -49,8 +41,9 @@
 
                         <div class="col-md-4">
 
-                            <input type="text" name="search" class="form-control" placeholder="Search role..."
-                                value="{{ request('search') }}">
+
+                            <input type="text" name="search" class="form-control"
+                                placeholder="Search user name/email..." value="{{ request('search') }}">
 
 
                         </div>
@@ -59,11 +52,13 @@
 
                         <div class="col-md-2">
 
+
                             <button class="btn btn-primary">
 
                                 Search
 
                             </button>
+
 
                         </div>
 
@@ -82,29 +77,30 @@
 
                     <thead class="table-dark">
 
+
                         <tr>
 
-                            <th width="80">
+                            <th width="60">
                                 #
                             </th>
 
 
                             <th>
-                                Role Name
+                                User
                             </th>
 
 
                             <th>
-                                Description
+                                Email
                             </th>
 
 
                             <th>
-                                Status
+                                Assigned Roles
                             </th>
 
 
-                            <th width="250">
+                            <th width="220">
                                 Action
                             </th>
 
@@ -116,11 +112,10 @@
 
 
 
-
                     <tbody>
 
 
-                        @forelse($roles as $role)
+                        @forelse($users as $user)
 
 
                         <tr>
@@ -136,7 +131,7 @@
 
                             <td>
 
-                                {{ $role->role_name }}
+                                {{ $user->name }}
 
                             </td>
 
@@ -144,82 +139,74 @@
 
                             <td>
 
-                                {{ $role->description ?? '-' }}
+                                {{ $user->email }}
 
                             </td>
-
 
 
 
                             <td>
 
 
-                                @if($role->is_active)
+                                @forelse($user->roles as $role)
 
-                                <span class="badge bg-success">
-                                    Active
+
+                                <span class="badge bg-primary me-1">
+
+                                    {{ $role->role_name }}
+
                                 </span>
 
-                                @else
 
-                                <span class="badge bg-danger">
-                                    Inactive
+                                @empty
+
+
+                                <span class="text-muted">
+
+                                    No Role Assigned
+
                                 </span>
 
-                                @endif
+
+                                @endforelse
+
 
 
                             </td>
 
 
 
-
                             <td>
 
 
-                                <a href="{{ route('roles.edit',$role->role_id) }}" class="btn btn-sm btn-warning">
 
-                                    Edit
+                                <a href="{{ route('user-roles.assign',$user->id) }}" class="btn btn-sm btn-success">
+
+
+                                    Assign Role
+
 
                                 </a>
 
 
 
 
-                                <a href="{{ route('roles.permissions',$role->role_id) }}"
+                                <a href="{{ route('user-roles.permissions',$user->id) }}"
                                     class="btn btn-sm btn-info text-white">
+
+
                                     Permissions
+
+
                                 </a>
 
 
 
-
-                                <form action="{{ route('roles.destroy',$role->role_id) }}" method="POST"
-                                    class="d-inline">
-
-
-                                    @csrf
-
-                                    @method('DELETE')
-
-
-                                    <button type="submit" class="btn btn-sm btn-danger"
-                                        onclick="return confirm('Delete this role?')">
-
-                                        Delete
-
-                                    </button>
-
-
-                                </form>
-
-
-
                             </td>
+
 
 
                         </tr>
-
 
 
                         @empty
@@ -229,7 +216,7 @@
 
                             <td colspan="5" class="text-center">
 
-                                No roles found.
+                                No users found.
 
                             </td>
 
@@ -248,12 +235,11 @@
 
 
 
-                <div class="mt-3">
+                <div>
 
-                    {{ $roles->links() }}
+                    {{ $users->links() }}
 
                 </div>
-
 
 
             </div>

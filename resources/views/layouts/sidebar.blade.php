@@ -25,7 +25,15 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                     </a>
                 </li>
 
-                <!-- Master Collapsible Submenu -->
+                @if(\App\Helpers\RoleHelper::hasAnyRole([
+                'Administrator',
+                'QA'
+                ]))
+                <!-- menu show with multiple role users   -->
+                @endif
+
+                @if(\App\Helpers\RoleHelper::hasRole('Administrator'))
+
                 <li class="sidebar-menu-item">
                     <a href="#masterSubmenu" class="sidebar-menu-link {{ $isMasterActive ? 'active' : '' }}"
                         data-bs-toggle="collapse" role="button" aria-expanded="{{ $isMasterActive ? 'true' : 'false' }}"
@@ -63,6 +71,7 @@ $isDocumentActive = request()->is('documents*', 'document-*');
 
                     </ul>
                 </li>
+                @endif
 
                 @if(\App\Helpers\PermissionHelper::can('role.manage') ||
                 \App\Helpers\PermissionHelper::can('permission.manage'))

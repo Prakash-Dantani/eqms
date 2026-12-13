@@ -38,9 +38,9 @@ class UserRoleController extends Controller
             ->getUsers(
                 $request->search
             );
-
-        echo "<pre>";
-        dd($users);
+        // $users = $users->data;
+        // echo "<pre>";
+        // dd($users->toArray());
 
         return view(
             'rbac.user_roles.index',
@@ -70,9 +70,10 @@ class UserRoleController extends Controller
 
 
         $assignedRoles = $user
-            ->roles()
-            ->pluck('role_id')
-            ->toArray();
+                            ->roles()
+                            ->select('roles.role_id')
+                            ->pluck('roles.role_id')
+                            ->toArray();
 
 
 
@@ -84,6 +85,8 @@ class UserRoleController extends Controller
                 'assignedRoles'
             )
         );
+
+
     }
 
 

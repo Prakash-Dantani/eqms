@@ -19,7 +19,7 @@ class UserRoleService
         ?string $search = null
     ) {
 
-        return User::query()
+        $aa = User::query()
 
             ->when($search, function ($query) use ($search) {
 
@@ -40,6 +40,8 @@ class UserRoleService
             ->paginate(10)
 
             ->withQueryString();
+        // dd($aa);
+            return $aa;
     }
 
 
