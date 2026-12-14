@@ -216,6 +216,25 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('stamps', StampMasterController::class)
         ->except(['show']);
 
+        Route::prefix('documents')
+    ->name('documents.')
+    ->middleware('permission:document.view')
+    ->group(function () {
+
+        Route::get(
+            '/{document}/view',
+            [DocumentController::class, 'show']
+        )->name('show');
+
+
+        Route::get(
+            '/version/{version}',
+            [DocumentController::class, 'viewVersion']
+        )->name('view-version');
+
+    });
+    
+
     Route::prefix('documents/{document}/stamp')
         ->name('documents.stamp.')
         ->controller(DocumentStampController::class)
@@ -226,6 +245,8 @@ Route::middleware(['auth'])->group(function () {
 
             Route::get('/{application}/pdf', 'showPdf')->name('pdf');
         });
+    
+    
 });
 
 // Route::middleware(['auth'])->prefix('dms')->name('dms.')->group(function () {

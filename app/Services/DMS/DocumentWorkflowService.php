@@ -96,12 +96,22 @@ class DocumentWorkflowService
 
             // Audit
             $version = $document->currentVersion;
-            $this->auditLogService->createAuditLog(
-                $document->id,
-                $version->id,
-                'Forward Next',
-                'Document Forwarded Next.'
+            // $this->auditLogService->createAuditLog(
+            //     $document->id,
+            //     $version->id,
+            //     'Forward Next',
+            //     'Document Forwarded Next.'
+            // );
+
+            $this->auditLogService->log(
+                documentId: $document->id,
+                documentVersionId : $version->id,
+                action: 'CREATEd',
+                description: 'Document created',
+                newData: $document->toArray()
             );
+
+
             DB::commit();
         } catch (\Exception $e) {
 
@@ -156,11 +166,20 @@ class DocumentWorkflowService
 
 
             $version = $document->currentVersion;
-            $this->auditLogService->createAuditLog(
-                $document->id,
-                $version->id,
-                'Forward Back',
-                'Document Forwarded Back.'
+            // $this->auditLogService->createAuditLog(
+            //     $document->id,
+            //     $version->id,
+            //     'Forward Back',
+            //     'Document Forwarded Back.'
+            // );
+
+            $this->auditLogService->log(
+                documentId: $document->id,
+                documentVersionId : $version->id,
+                action: 'UPDATED',
+                description: 'Document updated',
+                oldData: $oldDocument,
+                newData: $document->toArray()
             );
 
             DB::commit();

@@ -124,9 +124,14 @@ class DocumentVersion extends Model
         );
     }
 
+    // public function auditLogs()
+    // {
+    //     return $this->hasMany(DocumentAuditLog::class, 'document_version_id');
+    // }
+
     public function auditLogs()
     {
-        return $this->hasMany(DocumentAuditLog::class, 'document_version_id');
+        return $this->hasMany(DocumentAuditLog::class,'document_version_id','document_version_id')->latest();
     }
 
     /*
@@ -154,4 +159,6 @@ class DocumentVersion extends Model
     {
         return $query->where('status', 'Effective');
     }
+
+    
 }

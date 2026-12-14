@@ -16,18 +16,20 @@ use App\Models\DocumentVersion;
 use App\Models\DocumentAuditLog;
 use Illuminate\Support\Facades\Auth;
 use App\Services\DMS\DocumentVersionService;
+use App\Services\DMS\AuditLogService;
+
 
 class DocumentService
 {
     protected DocumentVersionService $versionService;
-    private DocumentAuditLog $documentAuditLogService;
+    protected AuditLogService $auditLogService;
 
     public function __construct(
         DocumentVersionService $versionService,
-        DocumentAuditLog $documentAuditLogService
+        AuditLogService $auditLogService
     ) {
         $this->versionService = $versionService;
-        $this->documentAuditLogService   = $documentAuditLogService;
+        $this->auditLogService = $auditLogService;
     }
     /**
      * Get all documents
@@ -672,5 +674,45 @@ class DocumentService
             'versions.creator',
 
         ])->findOrFail($id);
+    }
+    public function getDocumentVersion(int $versionId)
+    {
+        return DocumentVersion::with([
+
+            'document',
+
+            'creator',
+
+            'auditLogs.user'
+
+        ])
+
+        ->findOrFail($versionId);
+    }
+
+    public function getDocumentDetails(int $documentId)
+    {
+        return Document::with([
+
+            'category',
+
+            'documentType',
+
+            'department',
+
+            // 'owner',
+
+            'creator',
+
+            'versions' => function ($query) {
+
+                $query->with('creator')
+                    ->orderByDesc('id');
+
+            },
+
+            'auditLogs.user'
+
+        ])->findOrFail($documentId);
     }
 }

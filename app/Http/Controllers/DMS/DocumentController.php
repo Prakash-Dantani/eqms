@@ -71,10 +71,14 @@ class DocumentController extends Controller
 
     public function show($id)
     {
-        $document_rec  = $this->service->getById($id);
-        $document_data = $document_rec->documentData;
-        $bin           = base64_decode($document_data->data, true);
-        return response($bin)->header('Content-Type', 'application/pdf');
+       $document = $this->service
+        ->getDocumentDetails($id);
+
+        return view(
+            'dms.documents.show',
+            compact('document')
+        );
+
     }
 
     // OLD Edit
@@ -186,5 +190,16 @@ class DocumentController extends Controller
         );
 
         return $pdf->download($document->document_no . '.pdf');
+    }
+
+    public function viewVersion(int $versionId)
+    {
+        $version = $this->service
+            ->getDocumentVersion($versionId);
+
+        return view(
+            'dms.documents.view-version',
+            compact('version')
+        );
     }
 }

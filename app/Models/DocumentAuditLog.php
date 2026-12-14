@@ -73,4 +73,5 @@ class DocumentAuditLog extends Model
     {
         return $query->where('document_version_id', $versionId);
     }
+
 }

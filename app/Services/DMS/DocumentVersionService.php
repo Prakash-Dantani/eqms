@@ -245,4 +245,12 @@ class DocumentVersionService
 
         return false;
     }
+
+    public function getVersionHistory(int $documentId)
+    {
+        return DocumentVersion::with('creator')
+            ->where('document_id', $documentId)
+            ->orderByDesc('document_version_id')
+            ->get();
+    }
 }
