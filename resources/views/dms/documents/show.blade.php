@@ -20,7 +20,7 @@
 
                 <h5 class="mb-0">
 
-                    {{ $document->document_title }}
+                    {{ ucwords($document->title) }}
 
                 </h5>
 
@@ -32,7 +32,7 @@
 
                     <div class="col-md-3">
                         <strong>Document No</strong><br>
-                        {{ $document->document_number }}
+                        {{ $document->document_no }}
                     </div>
 
                     <div class="col-md-3">
@@ -153,6 +153,17 @@
 
                 </table>
 
+            </div>
+
+        </div>
+
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <x-workflow-actions :document="$document" />
+
+                <x-workflow-submit-modal :document="$document" />
             </div>
 
         </div>

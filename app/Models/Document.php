@@ -25,7 +25,9 @@ class Document extends Model
         'workflow_id',
         'current_step_id',
         'current_status',
-        'current_version_id'
+        'current_version_id',
+        'created_at',
+        'updated_at',
     ];
 
     protected $casts = [
@@ -68,6 +70,14 @@ class Document extends Model
     {
         return $this->hasOne(DocumentWorkflow::class);
     }
+
+    public function workflows()
+{
+    return $this->hasMany(
+        DocumentWorkflow::class,
+        'document_id',
+    );
+}
 
     public function currentVersion()
     {

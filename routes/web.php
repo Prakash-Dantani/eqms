@@ -16,6 +16,15 @@ use App\Http\Controllers\UserRoleController;
 
 
 
+// Training Route Start
+use App\Http\Controllers\Training\TrainingTypeController;
+use App\Http\Controllers\Training\TrainingActivityLogController;
+use App\Http\Controllers\Training\TrainingMasterController;
+
+
+
+
+
 
 
 
@@ -245,9 +254,31 @@ Route::middleware(['auth'])->group(function () {
 
             Route::get('/{application}/pdf', 'showPdf')->name('pdf');
         });
-    
+
+
+          
     
 });
+
+
+    // Training Route Start
+
+    Route::middleware(['auth'])->group(function(){
+        
+        Route::resource('training-types', TrainingTypeController::class)->middleware(['permission:training-type.view']);
+        Route::post('training-types/{id}/status', [TrainingTypeController::class, 'status'])->name('training-types.status')->middleware(['permission:training-type.edit']);
+
+        Route::get('training/activity-logs', [TrainingActivityLogController::class, 'index'])->name('training.activity-logs.index');
+        
+        Route::resource('training-masters', TrainingMasterController::class)->middleware('permission:training-master.view');
+        Route::post('training-masters/{id}/status', [TrainingMasterController::class, 'status'])->name('training-masters.status')->middleware('permission:training-master.edit');
+
+
+    });
+
+    // Training Route End
+
+
 
 // Route::middleware(['auth'])->prefix('dms')->name('dms.')->group(function () {
 

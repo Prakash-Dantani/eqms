@@ -147,6 +147,45 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                         </li>
                     </ul>
                 </li>
+
+                <li class="nav-item has-treeview">
+
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-user-graduate"></i>
+                        <p>
+                            Training
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('training-types.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Training Types</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('training.activity-logs.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Activity Logs</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-masters.index') }}" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Training Master </p>
+                            </a>
+                        </li>
+
+
+                    </ul>
+
+                </li>
+
+
             </ul>
         </div>
 

@@ -42,21 +42,7 @@
 
 
             <div class="card-body">
-                <br><br>
 
-                Permission Test:
-
-                {{
-                    \App\Helpers\PermissionHelper::can('role.manage')
-                    ? 'YES'
-                    : 'NO'
-                }}
-
-                <br><br>
-                <pre>
-
-                {{ print_r(auth()->user()->roles->toArray()) }}
-                </pre>
 
                 <form method="GET" action="{{ route('permissions.index') }}" class="mb-3">
 
@@ -248,11 +234,11 @@
 
 
 
-                <div>
+                <!-- <div>
 
                     {{ $permissions->links() }}
 
-                </div>
+                </div> -->
 
 
 
