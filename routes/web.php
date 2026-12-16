@@ -20,6 +20,9 @@ use App\Http\Controllers\UserRoleController;
 use App\Http\Controllers\Training\TrainingTypeController;
 use App\Http\Controllers\Training\TrainingActivityLogController;
 use App\Http\Controllers\Training\TrainingMasterController;
+use App\Http\Controllers\Training\TrainingScheduleController;
+use App\Http\Controllers\Training\TrainingAllocationController;
+
 
 
 
@@ -272,6 +275,16 @@ Route::middleware(['auth'])->group(function () {
         
         Route::resource('training-masters', TrainingMasterController::class)->middleware('permission:training-master.view');
         Route::post('training-masters/{id}/status', [TrainingMasterController::class, 'status'])->name('training-masters.status')->middleware('permission:training-master.edit');
+
+        Route::resource('training-schedules', TrainingScheduleController::class)->middleware('permission:training-schedule.view');
+
+        Route::post('training-schedules/{id}/status', [TrainingScheduleController::class, 'status'])->name('training-schedules.status' )->middleware('permission:training-schedule.edit');
+
+        Route::resource('training-allocations', TrainingAllocationController::class)->middleware('permission:training-allocation.view');
+
+        Route::post('training-allocations/{id}/status', [TrainingAllocationController::class, 'updateStatus'])->name('training-allocations.status')->middleware('permission:training-allocation.edit');
+
+        Route::post('training-allocations/{id}/attendance', [TrainingAllocationController::class, 'attendance'])->name('training-allocations.attendance')->middleware('permission:training-allocation.edit');
 
 
     });

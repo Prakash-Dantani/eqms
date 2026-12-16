@@ -180,6 +180,32 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="{{ route('training-schedules.index') }}" class="nav-link">
+                                <i class="far fa-calendar nav-icon"></i>
+                                <p> Training Scheduling </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-allocations.index') }}" class="nav-link">
+                                <i class="fas fa-users nav-icon"></i>
+                                <p>
+                                    Training Allocation
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-questions.index') }}" class="nav-link">
+                                <i class="fas fa-question-circle nav-icon"></i>
+                                <p>
+                                    Training Questionnaire
+                                </p>
+                            </a>
+                        </li>
+
+
 
                     </ul>
 

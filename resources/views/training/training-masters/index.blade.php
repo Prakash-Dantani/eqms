@@ -2,14 +2,14 @@
 
     <div class="page-header">
         <div>
-            <h1 class="page-title">Training Type Master</h1>
-            <p class="page-subtitle">DMS / Master / Training Types</p>
+            <h1 class="page-title">Training Master</h1>
+            <p class="page-subtitle">DMS / Master / Trainings</p>
         </div>
 
         @if(\App\Helpers\PermissionHelper::can('training-type.create'))
         <a href="{{ route('training-types.create') }}" class="btn-custom btn-custom-primary">
             <i class="bi bi-plus-circle"></i>
-            <span>Add Training Type</span>
+            <span>Add Training</span>
         </a>
         @endif
     </div>
