@@ -108,5 +108,18 @@ class TrainingMaster extends Model
 
     }
 
+    public function questionnaires()
+    {
+
+        return $this->hasMany(
+
+            TrainingQuestionnaire::class,
+
+            'training_master_id'
+
+        );
+
+    }
+
 
 }

@@ -22,6 +22,8 @@ use App\Http\Controllers\Training\TrainingActivityLogController;
 use App\Http\Controllers\Training\TrainingMasterController;
 use App\Http\Controllers\Training\TrainingScheduleController;
 use App\Http\Controllers\Training\TrainingAllocationController;
+use App\Http\Controllers\Training\TrainingQuestionController;
+use App\Http\Controllers\Training\TrainingQuestionnaireController;
 
 
 
@@ -286,7 +288,19 @@ Route::middleware(['auth'])->group(function () {
 
         Route::post('training-allocations/{id}/attendance', [TrainingAllocationController::class, 'attendance'])->name('training-allocations.attendance')->middleware('permission:training-allocation.edit');
 
+        Route::resource('training-questions', TrainingQuestionController::class);
 
+        Route::resource('training-questionnaires', TrainingQuestionnaireController::class);
+
+        Route::post('training-questionnaires/{id}/attach', [TrainingQuestionnaireController::class,'attachQuestions'])->name('training-questionnaires.attach');
+
+        Route::post('training-questionnaires/{id}/new-version', [TrainingQuestionnaireController::class,'newVersion'])->name('training-questionnaires.new-version');
+
+        Route::post('training-questionnaires/{id}/approve', [TrainingQuestionnaireController::class,'approve'])->name('training-questionnaires.approve');
+
+        Route::post('training-questionnaires/{id}/effective', [TrainingQuestionnaireController::class,'effective'])->name('training-questionnaires.effective');
+
+        Route::post('training-questionnaires/{id}/retire', [TrainingQuestionnaireController::class,'retire'])->name('training-questionnaires.retire');
     });
 
     // Training Route End

@@ -60,6 +60,19 @@ class TrainingQuestion extends Model
 
     }
 
+    public function questionnaireMappings()
+    {
+
+        return $this->hasMany(
+
+            TrainingQuestionnaireQuestion::class,
+
+            'question_id'
+
+        );
+
+    }
+
 
 
 }

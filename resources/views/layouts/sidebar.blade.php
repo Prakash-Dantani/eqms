@@ -196,16 +196,23 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                             </a>
                         </li>
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a href="{{ route('training-questions.index') }}" class="nav-link">
                                 <i class="fas fa-question-circle nav-icon"></i>
                                 <p>
                                     Training Questionnaire
                                 </p>
                             </a>
+                        </li> -->
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-questionnaires.index') }}" class="nav-link">
+                                <i class="fas fa-file-alt nav-icon"></i>
+                                <p>
+                                    Training Questionnaire
+                                </p>
+                            </a>
                         </li>
-
-
 
                     </ul>
 
