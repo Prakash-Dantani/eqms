@@ -77,6 +77,13 @@ class TrainingAllocation extends Model
 
     }
 
+    public function examAttempts()
+    {
+        return $this->hasMany(
+            TrainingExamAttempt::class,
+            'training_allocation_id'
+        );
+    }
 
 
 }

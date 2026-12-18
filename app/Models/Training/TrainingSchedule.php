@@ -89,5 +89,13 @@ class TrainingSchedule extends Model
 
     }
 
+    public function exams()
+    {
+        return $this->hasMany(
+            TrainingExam::class,
+            'training_schedule_id'
+        );
+    }
+
 
 }

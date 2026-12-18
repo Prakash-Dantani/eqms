@@ -24,6 +24,8 @@ use App\Http\Controllers\Training\TrainingScheduleController;
 use App\Http\Controllers\Training\TrainingAllocationController;
 use App\Http\Controllers\Training\TrainingQuestionController;
 use App\Http\Controllers\Training\TrainingQuestionnaireController;
+use App\Http\Controllers\Training\TrainingExamController;
+use App\Http\Controllers\Training\TrainingExamAttemptController;
 
 
 
@@ -301,7 +303,18 @@ Route::middleware(['auth'])->group(function () {
         Route::post('training-questionnaires/{id}/effective', [TrainingQuestionnaireController::class,'effective'])->name('training-questionnaires.effective');
 
         Route::post('training-questionnaires/{id}/retire', [TrainingQuestionnaireController::class,'retire'])->name('training-questionnaires.retire');
-    });
+    
+        Route::resource('training-exams', TrainingExamController::class);
+
+        Route::post('training-exams/{id}/publish', [TrainingExamController::class,'publish'])->name('training-exams.publish');
+
+        Route::post('training-exams/{id}/close', [TrainingExamController::class,'close'])->name('training-exams.close');
+        Route::get('training-exams/{id}/start', [TrainingExamAttemptController::class,'start'])->name('training-exams.start');
+
+        Route::post('training-exams/attempt/{id}/submit', [TrainingExamAttemptController::class,'submit'])->name('training-exams.submit');
+
+        Route::get('training-exams/result/{id}', [TrainingExamAttemptController::class,'result'])->name('training-exam-result');
+        });
 
     // Training Route End
 
