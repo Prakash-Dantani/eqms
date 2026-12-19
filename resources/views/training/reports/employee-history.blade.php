@@ -59,7 +59,14 @@
             </form>
 
 
+            <a href="{{ route('training-reports.export.excel','employee-history') }}" class="btn btn-success">
+                Excel
+            </a>
 
+
+            <a href="{{ route('training-reports.export.pdf','employee-history') }}" class="btn btn-danger">
+                PDF
+            </a>
 
             <table class="table table-bordered mt-4">
 

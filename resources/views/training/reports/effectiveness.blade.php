@@ -73,6 +73,19 @@
 
             <div class="row">
 
+                <div class="col-md-4">
+                    <a href="{{ route('training-reports.export.excel','effectiveness') }}" class="btn btn-success">
+                        Excel
+                    </a>
+
+
+                    <a href="{{ route('training-reports.export.pdf','effectiveness') }}" class="btn btn-danger">
+                        PDF
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
 
                 <div class="col-md-4">
 

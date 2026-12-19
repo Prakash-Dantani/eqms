@@ -23,6 +23,14 @@
 
         <div class="card-body">
 
+            <a href="{{ route('training-reports.export.excel','expiry') }}" class="btn btn-success">
+                Excel
+            </a>
+
+
+            <a href="{{ route('training-reports.export.pdf','expiry') }}" class="btn btn-danger">
+                PDF
+            </a>
 
             <table class="table table-bordered">
 

@@ -30,7 +30,7 @@ use App\Http\Controllers\Training\TrainingExamAttemptController;
 use App\Http\Controllers\Training\TrainingCertificateController;
 use App\Http\Controllers\Training\TrainingMatrixController;
 use App\Http\Controllers\Training\TrainingReportController;
-
+use App\Http\Controllers\Training\TrainingReportExportController;
 
 
 
@@ -345,6 +345,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/training-reports/expiry', [TrainingReportController::class,'expiry'])->name('training-reports.expiry');
         Route::get('/training-reports/effectiveness', [TrainingReportController::class,'effectiveness'])->name('training-reports.effectiveness');
 
+        Route::get('/training-reports/export/excel/{type}', [TrainingReportExportController::class,'excel'])->name('training-reports.export.excel');
+
+        Route::get('/training-reports/export/pdf/{type}', [TrainingReportExportController::class,'pdf'])->name('training-reports.export.pdf');
     });
 
     // Training Route End

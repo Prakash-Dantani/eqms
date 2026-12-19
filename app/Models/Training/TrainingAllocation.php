@@ -3,7 +3,7 @@
 namespace App\Models\Training;
 
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\User;
 
 class TrainingAllocation extends Model
 {

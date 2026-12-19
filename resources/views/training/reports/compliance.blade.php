@@ -82,7 +82,14 @@
 
 
             <div class="row">
+                <!-- <a href="{{ route('training-reports.export.excel','compliance') }}" class="btn btn-success">
+                    Excel
+                </a>
 
+
+                <a href="{{ route('training-reports.export.pdf','compliance') }}" class="btn btn-danger">
+                    PDF
+                </a> -->
 
                 <div class="col-md-4">
 
