@@ -214,6 +214,112 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="{{ route('training-exams.index') }}" class="nav-link">
+                                <i class="fas fa-file-alt"></i>
+                                <span>
+                                    Training Exams
+                                </span>
+                            </a>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-certificates.index') }}" class="nav-link">
+                                <i class="fas fa-certificate"></i>
+                                <span>
+                                    Training Certificates
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('training-matrix.index') }}" class="nav-link">
+                                <i class="fas fa-th-large"></i>
+                                <span>
+                                    Training Matrix
+                                </span>
+                            </a>
+                        </li>
+
+
+                        @if(
+                        \App\Helpers\PermissionHelper::can('training-report.view')
+                        )
+
+                        <li class="nav-item">
+
+                            <a class="nav-link collapsed" data-bs-toggle="collapse" href="#trainingReportsMenu">
+
+                                <i class="fa fa-chart-bar"></i>
+
+                                <span>
+                                    Training Reports
+                                </span>
+
+                            </a>
+
+
+                            <div class="collapse" id="trainingReportsMenu">
+
+
+                                <ul class="nav flex-column ms-3">
+
+                                    @if(\App\Helpers\PermissionHelper::can('training-report.view'))
+
+                                    <li class="nav-item">
+
+                                        <a class="nav-link" href="{{ route('training-reports.completion') }}">
+
+                                            Completion Report
+                                        </a>
+                                    </li>
+                                    @endif
+
+                                    @if(\App\Helpers\PermissionHelper::can('training-report.compliance'))
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ route('training-reports.compliance') }}">
+                                            Compliance Report
+                                        </a>
+                                    </li>
+                                    @endif
+
+                                    @if(\App\Helpers\PermissionHelper::can('training-report.employee-history'))
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ route('training-reports.employee-history') }}">
+                                            Employee Training History
+                                        </a>
+                                    </li>
+                                    @endif
+
+                                    @if(\App\Helpers\PermissionHelper::can('training-report.expiry'))
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ route('training-reports.expiry') }}">
+                                            Certificate Expiry Report
+                                        </a>
+                                    </li>
+                                    @endif
+
+                                    @if(\App\Helpers\PermissionHelper::can('training-report.effectiveness'))
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{{ route('training-reports.effectiveness') }}">
+                                            Training Effectiveness
+                                        </a>
+                                    </li>
+                                    @endif
+                                </ul>
+                            </div>
+                        </li>
+
+                        @endif
+
+
+
+
+
+
+
+
                     </ul>
 
                 </li>

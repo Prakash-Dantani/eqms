@@ -85,5 +85,19 @@ class TrainingAllocation extends Model
         );
     }
 
+    public function certificate()
+    {
+        return $this->hasOne(
+            TrainingCertificate::class,
+            'training_allocation_id'
+        );
+    }
 
+    public function training()
+    {
+        return $this->belongsTo(
+            TrainingMaster::class,
+            'training_id'
+        );
+    }
 }

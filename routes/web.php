@@ -12,6 +12,7 @@ use App\Http\Controllers\DocumentStampController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\UserRoleController;
+use App\Http\Controllers\DashboardController;
 
 
 
@@ -26,6 +27,9 @@ use App\Http\Controllers\Training\TrainingQuestionController;
 use App\Http\Controllers\Training\TrainingQuestionnaireController;
 use App\Http\Controllers\Training\TrainingExamController;
 use App\Http\Controllers\Training\TrainingExamAttemptController;
+use App\Http\Controllers\Training\TrainingCertificateController;
+use App\Http\Controllers\Training\TrainingMatrixController;
+use App\Http\Controllers\Training\TrainingReportController;
 
 
 
@@ -314,11 +318,38 @@ Route::middleware(['auth'])->group(function () {
         Route::post('training-exams/attempt/{id}/submit', [TrainingExamAttemptController::class,'submit'])->name('training-exams.submit');
 
         Route::get('training-exams/result/{id}', [TrainingExamAttemptController::class,'result'])->name('training-exam-result');
-        });
+        
+        Route::get('training-certificates',[TrainingCertificateController::class,'index'])->name('training-certificates.index');
+
+        Route::get('training-certificates/{id}',[TrainingCertificateController::class,'show'])->name('training-certificates.show');
+
+        Route::post('training-certificates/generate/{allocationId}',[TrainingCertificateController::class,'generate'])->name('training-certificates.generate');
+
+        Route::post('training-certificates/{id}/revoke',[TrainingCertificateController::class,'revoke'])->name('training-certificates.revoke');
+       
+        Route::get('training-matrix',[TrainingMatrixController::class,'index'])->name('training-matrix.index');
+
+        Route::get('training-matrix/employee',[TrainingMatrixController::class,'employeeMatrix'])->name('training-matrix.employee');
+
+        Route::get('training-matrix/department',[TrainingMatrixController::class,'departmentCompliance'])->name('training-matrix.department');
+
+        Route::get('training-matrix/pending',[TrainingMatrixController::class,'pending'])->name('training-matrix.pending');
+
+        Route::get('training-matrix/expired',[TrainingMatrixController::class,'expired'])->name('training-matrix.expired');
+        
+        
+        Route::get('/training-reports', [TrainingReportController::class,'index'])->name('training-reports.index');
+        Route::get('/training-reports/completion', [TrainingReportController::class,'completion'])->name('training-reports.completion');
+        Route::get('/training-reports/compliance', [TrainingReportController::class,'compliance'])->name('training-reports.compliance');
+        Route::get('/training-reports/employee-history', [TrainingReportController::class,'employeeHistory'])->name('training-reports.employee-history');
+        Route::get('/training-reports/expiry', [TrainingReportController::class,'expiry'])->name('training-reports.expiry');
+        Route::get('/training-reports/effectiveness', [TrainingReportController::class,'effectiveness'])->name('training-reports.effectiveness');
+
+    });
 
     // Training Route End
 
-
+    Route::get('/dashboard',[DashboardController::class,'index'])->middleware(['auth'])->name('dashboard');
 
 // Route::middleware(['auth'])->prefix('dms')->name('dms.')->group(function () {
 
