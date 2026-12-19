@@ -1,6 +1,9 @@
 @php
 $isMasterActive = request()->is('document-type*', 'document-category*', 'department*', 'stamps*');
 $isDocumentActive = request()->is('documents*', 'document-*');
+$isrbacActive = request()->is('role*', 'permission-*');
+$istrainingActive = request()->is('training*');
+$isTrainingReportActive = request()->is('training-reports*');
 @endphp
 
 <div class="sidebar-wrapper" id="sidebar">
@@ -76,15 +79,15 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                 @if(\App\Helpers\PermissionHelper::can('role.manage') ||
                 \App\Helpers\PermissionHelper::can('permission.manage'))
                 <li class="sidebar-menu-item">
-                    <a href="#masterSubmenu" class="sidebar-menu-link {{ $isMasterActive ? 'active' : '' }}"
-                        data-bs-toggle="collapse" role="button" aria-expanded="{{ $isMasterActive ? 'true' : 'false' }}"
-                        aria-controls="masterSubmenu" id="menu-master" title="Master">
+                    <a href="#rbacSubmenu" class="sidebar-menu-link {{ $isrbacActive ? 'active' : '' }}"
+                        data-bs-toggle="collapse" role="button" aria-expanded="{{ $isrbacActive ? 'true' : 'false' }}"
+                        aria-controls="rbacSubmenu" id="menu-rbac" title="rbac">
                         <i class="bi bi-folder2-open"></i>
                         <span>RBAC Management</span>
                         <i class="bi bi-chevron-down dropdown-caret"></i>
                     </a>
 
-                    <ul class="sidebar-submenu collapse {{ $isMasterActive ? 'show' : '' }}" id="masterSubmenu">
+                    <ul class="sidebar-submenu collapse {{ $isrbacActive ? 'show' : '' }}" id="rbacSubmenu">
                         @if(\App\Helpers\PermissionHelper::can('role.manage'))
                         <li>
 
@@ -148,53 +151,157 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                     </ul>
                 </li>
 
-                <li class="nav-item has-treeview">
 
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon fas fa-user-graduate"></i>
-                        <p>
-                            Training
-                            <i class="right fas fa-angle-left"></i>
-                        </p>
+                <li class="sidebar-menu-item">
+                    <a href="#trainingSubmenu" class="sidebar-menu-link {{ $istrainingActive ? 'active' : '' }}"
+                        data-bs-toggle="collapse" role="button"
+                        aria-expanded="{{ $istrainingActive ? 'true' : 'false' }}" aria-controls="trainingSubmenu"
+                        id="menu-training" title="training">
+                        <i class="bi bi-folder2-open"></i>
+                        <span>Training</span>
+                        <i class="bi bi-chevron-down dropdown-caret"></i>
                     </a>
 
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="{{ route('training-types.index') }}" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Training Types</p>
+                    <ul class="sidebar-submenu collapse {{ $istrainingActive ? 'show' : '' }}" id="trainingSubmenu">
+                        <li>
+                            <a href="{{ route('training-types.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-type*') ? 'active' : '' }}">
+                                <span>Training Type</span>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a href="{{ route('training.activity-logs.index') }}" class="nav-link">
+                        <li>
+                            <a href="{{ route('training-masters.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-master*') ? 'active' : '' }}">
                                 <i class="far fa-circle nav-icon"></i>
-                                <p>Activity Logs</p>
+                                <span>Training Master</span>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a href="{{ route('training-masters.index') }}" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Training Master </p>
-                            </a>
-                        </li>
+                        <li>
+                            <a href="{{ route('training-schedules.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-schedules*') ? 'active' : '' }}">
 
-                        <li class="nav-item">
-                            <a href="{{ route('training-schedules.index') }}" class="nav-link">
                                 <i class="far fa-calendar nav-icon"></i>
-                                <p> Training Scheduling </p>
+                                <span>Training Scheduling</span>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a href="{{ route('training-allocations.index') }}" class="nav-link">
+                        <li>
+                            <a href="{{ route('training-allocations.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-allocations*') ? 'active' : '' }}">
                                 <i class="fas fa-users nav-icon"></i>
-                                <p>
-                                    Training Allocation
-                                </p>
+                                <span> Training Allocation</span>
                             </a>
                         </li>
+
+                        <li>
+                            <a href="{{ route('training-questionnaires.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-questionnaires*') ? 'active' : '' }}">
+                                <i class="fas fa-file-alt nav-icon"></i>
+                                <span>Training Questionnaire</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('training-exams.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-exams*') ? 'active' : '' }}">
+
+                                <i class="fas fa-file-alt"></i>
+                                <span>
+                                    Training Exams
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('training-certificates.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-certificates*') ? 'active' : '' }}">
+
+                                <i class="fas fa-certificate"></i>
+                                <span>
+                                    Training Certificates
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('training-matrix.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-matrix*') ? 'active' : '' }}">
+                                <i class="fas fa-th-large"></i>
+                                <span>
+                                    Training Matrix
+                                </span>
+                            </a>
+                        </li>
+
+                        @if(\App\Helpers\PermissionHelper::can('training-report.view'))
+
+                        <li class="sidebar-menu-item">
+                            <a href="#trainingReportSubmenu"
+                                class="sidebar-menu-link {{ $isTrainingReportActive ? 'active' : '' }}"
+                                data-bs-toggle="collapse" role="button"
+                                aria-expanded="{{ $isTrainingReportActive ? 'true' : 'false' }}"
+                                aria-controls="trainingReportSubmenu" id="menu-document" title="Document"
+                                style="padding-left: 0rem !important">
+                                Training Report
+                                <i class="bi bi-chevron-down dropdown-caret"></i>
+                            </a>
+
+                            <ul class="sidebar-submenu collapse {{ $isTrainingReportActive ? 'show' : '' }}"
+                                id="trainingReportSubmenu" style="padding-left:1.5rem  !important">
+
+
+
+                                @if(\App\Helpers\PermissionHelper::can('training-report.compliance'))
+                                <li>
+                                    <a href="{{ route('training-reports.compliance') }}"
+                                        class="sidebar-submenu-link {{ request()->is('training-reports.compliance') ? 'active' : '' }}">
+                                        <span> Compliance Report </span>
+                                    </a>
+                                </li>
+                                @endif
+
+                                @if(\App\Helpers\PermissionHelper::can('training-report.employee-history'))
+                                <li>
+                                    <a href="{{ route('training-reports.employee-history') }}"
+                                        class="sidebar-submenu-link {{ request()->is('training-reports.employee-history') ? 'active' : '' }}">
+                                        Employee Training History
+                                    </a>
+                                </li>
+                                @endif
+
+                                @if(\App\Helpers\PermissionHelper::can('training-report.expiry'))
+                                <li>
+                                    <a href="{{ route('training-reports.expiry') }}"
+                                        class="sidebar-submenu-link {{ request()->is('training-reports.expiry') ? 'active' : '' }}">
+                                        Certificate Expiry Report
+                                    </a>
+                                </li>
+                                @endif
+
+                                @if(\App\Helpers\PermissionHelper::can('training-report.effectiveness'))
+                                <li>
+                                    <a href="{{ route('training-reports.effectiveness') }}"
+                                        class="sidebar-submenu-link {{ request()->is('training-reports.effectiveness') ? 'active' : '' }}">
+                                        Training Effectiveness
+                                    </a>
+                                </li>
+                                @endif
+
+
+                            </ul>
+                        </li>
+                        @endif
+
+                        <li>
+                            <a href="{{ route('training.activity-logs.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training.activity-logs.index') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <span>Activity Logs</span>
+                            </a>
+                        </li>
+
 
                         <!-- <li class="nav-item">
                             <a href="{{ route('training-questions.index') }}" class="nav-link">
@@ -205,124 +312,9 @@ $isDocumentActive = request()->is('documents*', 'document-*');
                             </a>
                         </li> -->
 
-                        <li class="nav-item">
-                            <a href="{{ route('training-questionnaires.index') }}" class="nav-link">
-                                <i class="fas fa-file-alt nav-icon"></i>
-                                <p>
-                                    Training Questionnaire
-                                </p>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="{{ route('training-exams.index') }}" class="nav-link">
-                                <i class="fas fa-file-alt"></i>
-                                <span>
-                                    Training Exams
-                                </span>
-                            </a>
-                        </li>
-
-
-                        <li class="nav-item">
-                            <a href="{{ route('training-certificates.index') }}" class="nav-link">
-                                <i class="fas fa-certificate"></i>
-                                <span>
-                                    Training Certificates
-                                </span>
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a href="{{ route('training-matrix.index') }}" class="nav-link">
-                                <i class="fas fa-th-large"></i>
-                                <span>
-                                    Training Matrix
-                                </span>
-                            </a>
-                        </li>
-
-
-                        @if(
-                        \App\Helpers\PermissionHelper::can('training-report.view')
-                        )
-
-                        <li class="nav-item">
-
-                            <a class="nav-link collapsed" data-bs-toggle="collapse" href="#trainingReportsMenu">
-
-                                <i class="fa fa-chart-bar"></i>
-
-                                <span>
-                                    Training Reports
-                                </span>
-
-                            </a>
-
-
-                            <div class="collapse" id="trainingReportsMenu">
-
-
-                                <ul class="nav flex-column ms-3">
-
-                                    @if(\App\Helpers\PermissionHelper::can('training-report.view'))
-
-                                    <li class="nav-item">
-
-                                        <a class="nav-link" href="{{ route('training-reports.completion') }}">
-
-                                            Completion Report
-                                        </a>
-                                    </li>
-                                    @endif
-
-                                    @if(\App\Helpers\PermissionHelper::can('training-report.compliance'))
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="{{ route('training-reports.compliance') }}">
-                                            Compliance Report
-                                        </a>
-                                    </li>
-                                    @endif
-
-                                    @if(\App\Helpers\PermissionHelper::can('training-report.employee-history'))
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="{{ route('training-reports.employee-history') }}">
-                                            Employee Training History
-                                        </a>
-                                    </li>
-                                    @endif
-
-                                    @if(\App\Helpers\PermissionHelper::can('training-report.expiry'))
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="{{ route('training-reports.expiry') }}">
-                                            Certificate Expiry Report
-                                        </a>
-                                    </li>
-                                    @endif
-
-                                    @if(\App\Helpers\PermissionHelper::can('training-report.effectiveness'))
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="{{ route('training-reports.effectiveness') }}">
-                                            Training Effectiveness
-                                        </a>
-                                    </li>
-                                    @endif
-                                </ul>
-                            </div>
-                        </li>
-
-                        @endif
-
-
-
-
-
-
-
-
                     </ul>
-
                 </li>
+
 
 
             </ul>
