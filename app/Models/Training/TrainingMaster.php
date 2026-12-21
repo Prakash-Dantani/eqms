@@ -2,6 +2,8 @@
 
 namespace App\Models\Training;
 
+use App\Models\User;
+use App\Models\Department;
 use Illuminate\Database\Eloquent\Model;
 
 class TrainingMaster extends Model

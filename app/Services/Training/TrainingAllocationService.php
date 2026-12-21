@@ -14,73 +14,36 @@ use Illuminate\Support\Facades\DB;
 
 class TrainingAllocationService
 {
-
-
     /**
      * Training Allocation Listing
      */
     public function getAll($search = null)
     {
-
-
         return TrainingAllocation::with([
-
             'schedule.trainingMaster',
-
             'employee'
-
         ])
-
         ->when(
-
             $search,
-
             function($query) use($search){
-
-
                 $query->whereHas(
-
                     'employee',
-
                     function($q) use($search){
-
-
                         $q->where(
-
                             'name',
-
                             'LIKE',
-
                             "%{$search}%"
-
                         );
-
-
                     }
-
                 );
-
-
             }
-
         )
-
-
         ->orderBy(
-
             'training_allocation_id',
-
             'DESC'
-
         )
-
-
         ->paginate(20)
-
         ->withQueryString();
-
-
-
     }
 
 
@@ -94,42 +57,10 @@ class TrainingAllocationService
      */
     public function getSchedules()
     {
-
-
-        return TrainingSchedule::with(
-
-            'trainingMaster'
-
-        )
-
-
-        ->whereIn(
-
-            'status',
-
-            [
-
-                'Scheduled',
-
-                'Upcoming'
-
-            ]
-
-        )
-
-
-        ->orderBy(
-
-            'training_date',
-
-            'ASC'
-
-        )
-
-
+        return TrainingSchedule::with('trainingMaster')
+        ->whereIn('status', ['Scheduled', 'Upcoming'])
+        ->orderBy('training_date', 'ASC')
         ->get();
-
-
     }
 
 
@@ -143,25 +74,10 @@ class TrainingAllocationService
      */
     public function getEmployees()
     {
-
-
-        return User::where(
-
-            'status',
-
-            1
-
-        )
-
-        ->orderBy(
-
-            'name'
-
-        )
-
-        ->get();
-
-
+        return User::
+                where('status', 1)
+                ->orderBy('name')
+                ->get();
     }
 
 

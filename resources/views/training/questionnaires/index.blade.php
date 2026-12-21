@@ -7,118 +7,63 @@
         </div>
 
         @if(\App\Helpers\PermissionHelper::can('training-questionnaire.create'))
-        <a href="{{ route('training-questionnaires.create') }}" class="btn btn-primary">
-            <i class="fas fa-user-plus"></i>
+        <a href="{{ route('training-questionnaires.create') }}" class="btn-custom btn-custom-primary">
+            <i class="bi bi-plus-circle"></i>
             Add Questionnaire
         </a>
 
         @endif
 
+
     </div>
 
     <div class="container-fluid">
-
-
         <div class="card">
-
-
-            <div class="card-header d-flex justify-content-between">
-
-
-                <h4>
-
-                    Questionnaires
-
-                </h4>
-
-
-
-
-
-            </div>
-
-
             <div class="card-body">
-
-
                 <table class="table table-bordered">
-
-
                     <tr>
-
                         <th>Training</th>
-
                         <th>Name</th>
-
                         <th>Version</th>
-
                         <th>Status</th>
-
                         <th>Action</th>
-
                     </tr>
-
-
 
                     @foreach($questionnaires as $item)
-
-
                     <tr>
-
-
                         <td>
-
                             {{ $item->trainingMaster->training_name }}
-
                         </td>
 
-
                         <td>
-
                             {{ $item->questionnaire_name }}
-
                         </td>
 
-
                         <td>
-
                             V{{ $item->version_no }}
-
                         </td>
 
-
                         <td>
-
                             {{ $item->status }}
-
                         </td>
 
-
                         <td>
-
-
                             <a href="{{ route('training-questionnaires.show',$item->questionnaire_id) }}"
                                 class="btn btn-info btn-sm">
-
                                 View
-
                             </a>
-
-
                         </td>
-
-
                     </tr>
-
-
                     @endforeach
-
-
                 </table>
 
-
-                {{ $questionnaires->links() }}
-
+                @if($questionnaires->hasPages())
+                <div class="table-footer-control mt-3">
+                    <div class="w-100">
+                        {{ $questionnaires->withQueryString()->links('pagination::bootstrap-5') }}
+                    </div>
+                </div>
+                @endif
 
             </div>
 

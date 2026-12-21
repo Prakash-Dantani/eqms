@@ -13,394 +13,166 @@
         </a>
         @endif
     </div>
+    <div class="container-fluid">
 
-    <div class="card mt-3">
-
-
-        <div class="card-body">
+        <div class="card mt-3">
 
 
-            <form method="GET" class="mb-2" action="{{ route('training-schedules.index') }}">
+            <div class="card-body">
 
+                <form method="GET" action="{{ route('training-schedules.index') }}" class="mb-4">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control-custom" name="search" value="{{ request('search') }}"
+                                placeholder="Search Training ...">
+                        </div>
 
-                <div class="row">
+                        <div class="col-auto d-flex gap-2">
+                            <button type="submit" class="btn-custom btn-custom-primary">
+                                <i class="bi bi-search"></i>
+                                <span>Search</span>
+                            </button>
 
-
-                    <div class="col-md-4">
-
-
-                        <input type="text" name="search" class="form-control" placeholder="Search Schedule..."
-                            value="{{ request('search') }}">
-
-
+                            <a href="{{ route('training-schedules.index') }}" class="btn-custom btn-custom-light">
+                                Reset
+                            </a>
+                        </div>
                     </div>
+                </form>
 
+                <div class="table-responsive">
+                    <table class="table-custom align-middle">
 
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Training</th>
+                                <th>Schedule Title</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Mode</th>
+                                <th>Trainer</th>
+                                <th>Status</th>
+                                <th width="220">Action</th>
+                            </tr>
+                        </thead>
+                        @php
+                        $statusClass=[
+                        'Draft'=>'secondary',
+                        'Scheduled'=>'primary',
+                        'Upcoming'=>'info',
+                        'In Progress'=>'warning',
+                        'Completed'=>'success',
+                        'Cancelled'=>'danger',
+                        'Postponed'=>'dark',
+                        'Overdue'=>'danger'
+                        ];
+                        @endphp
+                        <tbody>
+                            @forelse($trainingSchedules as $item)
+                            <tr>
+                                <td>
+                                    {{
+                                        $loop->iteration +
+                                        (($trainingSchedules->currentPage()-1)
+                                        *
+                                        $trainingSchedules->perPage())
+                                    }}
 
-                    <div class="col-md-2">
+                                </td>
+                                <td>
+                                    {{ $item->trainingMaster->training_name ?? '-' }}
+                                </td>
 
+                                <td>
+                                    {{ $item->schedule_title }}
+                                </td>
 
-                        <button class="btn btn-primary">
+                                <td>
+                                    {{ date('d-m-Y', strtotime($item->training_date)) }}
+                                </td>
 
-                            <i class="fas fa-search"></i>
+                                <td>
+                                    {{ $item->start_time }}
+                                    -
+                                    {{ $item->end_time }}
+                                </td>
 
-                            Search
+                                <td>
+                                    {{ $item->training_mode }}
+                                </td>
 
-                        </button>
+                                <td>
+                                    {{ $item->trainer->name ?? '-' }}
+                                </td>
 
+                                <td>
 
-                        <a href="{{ route('training-schedules.index') }}" class="btn btn-secondary">
+                                    <span class="badge bg-{{$statusClass[$item->status] ?? 'secondary'}}">
+                                        {{ $item->status }}
+                                    </span>
+                                </td>
 
-                            Reset
+                                <td>
+                                    <div class="btn-group gap-1">
+                                        @if(\App\Helpers\PermissionHelper::can('training-schedule.edit'))
 
-                        </a>
+                                        <form method="POST"
+                                            action="{{ route('training-schedules.status',$item->training_schedule_id) }}">
+                                            @csrf
+                                            <select name="status" class="form-select form-select-sm" autocomplete="off"
+                                                onchange="this.form.submit()" style="width: auto;">
+                                                <option value="">Status</option>
 
+                                                @foreach($statusClass as $key => $val)
+                                                <option value="{{ $key }}" @selected(trim($item->status) ===
+                                                    trim($key))>
+                                                    {{ $key }}
+                                                </option>
+                                                @endforeach
+                                            </select>
 
+                                        </form>
+
+                                        <a href="{{ route('training-schedules.edit',$item->training_schedule_id) }}"
+                                            class="btn btn-warning btn-sm">
+                                            <i class="bi bi-edit"></i> Edit
+                                        </a>
+
+                                        @endif
+                                        @if(\App\Helpers\PermissionHelper::can('training-schedule.delete'))
+                                        <form method="POST"
+                                            action="{{ route('training-schedules.destroy',$item->training_schedule_id) }}"
+                                            onsubmit="return confirm('Delete Schedule?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-danger btn-sm">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                        @endif
+                                    </div>
+                                </td>
+
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="9" class="text-center text-danger">
+                                    No Schedule Found
+                                </td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                    @if($trainingSchedules->hasPages())
+                    <div class="table-footer-control mt-3">
+                        <div class="w-100">
+                            {{ $trainingSchedules->withQueryString()->links('pagination::bootstrap-5') }}
+                        </div>
                     </div>
-
-
+                    @endif
                 </div>
-
-
-            </form>
-
-
-
-
-            <table class="table table-bordered table-hover">
-
-
-                <thead class="table-dark">
-
-
-                    <tr>
-
-
-                        <th>#</th>
-
-                        <th>Training</th>
-
-                        <th>Schedule Title</th>
-
-                        <th>Date</th>
-
-                        <th>Time</th>
-
-                        <th>Mode</th>
-
-                        <th>Trainer</th>
-
-                        <th>Status</th>
-
-                        <th width="220">Action</th>
-
-
-                    </tr>
-
-
-                </thead>
-
-
-
-
-                <tbody>
-
-
-                    @forelse($trainingSchedules as $item)
-
-
-                    <tr>
-
-
-                        <td>
-
-                            {{
-
-$loop->iteration +
-
-(($trainingSchedules->currentPage()-1)
-*
-$trainingSchedules->perPage())
-
-}}
-
-                        </td>
-
-
-
-
-                        <td>
-
-                            {{ $item->trainingMaster->training_name ?? '-' }}
-
-                        </td>
-
-
-
-                        <td>
-
-                            {{ $item->schedule_title }}
-
-                        </td>
-
-
-
-
-                        <td>
-
-                            {{ 
-date(
-'d-m-Y',
-strtotime($item->training_date)
-)
-}}
-
-                        </td>
-
-
-
-
-                        <td>
-
-                            {{ $item->start_time }}
-
-                            -
-
-                            {{ $item->end_time }}
-
-                        </td>
-
-
-
-
-                        <td>
-
-                            {{ $item->training_mode }}
-
-                        </td>
-
-
-
-
-                        <td>
-
-                            {{ $item->trainer->name ?? '-' }}
-
-                        </td>
-
-
-
-
-                        <td>
-
-
-                            @php
-
-                            $statusClass=[
-
-                            'Draft'=>'secondary',
-
-                            'Scheduled'=>'primary',
-
-                            'Upcoming'=>'info',
-
-                            'In Progress'=>'warning',
-
-                            'Completed'=>'success',
-
-                            'Cancelled'=>'danger',
-
-                            'Postponed'=>'dark',
-
-                            'Overdue'=>'danger'
-
-                            ];
-
-                            @endphp
-
-
-
-                            <span class="badge bg-{{
-
-$statusClass[$item->status] ?? 'secondary'
-
-}}">
-
-
-                                {{ $item->status }}
-
-
-                            </span>
-
-
-
-                        </td>
-
-
-
-
-                        <td>
-
-
-                            <div class="btn-group">
-
-
-                                @if(\App\Helpers\PermissionHelper::can('training-schedule.edit'))
-
-
-
-                                <a href="{{ route('training-schedules.edit',$item->training_schedule_id) }}"
-                                    class="btn btn-warning btn-sm">
-
-
-                                    <i class="fas fa-edit"></i>
-
-
-                                </a>
-
-
-
-                                <form method="POST"
-                                    action="{{ route('training-schedules.status',$item->training_schedule_id) }}">
-
-
-                                    @csrf
-
-
-
-                                    <select name="status" class="form-select form-select-sm"
-                                        onchange="this.form.submit()">
-
-
-                                        <option value="">
-
-                                            Status
-
-                                        </option>
-
-
-                                        <option>
-                                            Scheduled
-                                        </option>
-
-                                        <option>
-                                            Upcoming
-                                        </option>
-
-
-                                        <option>
-                                            In Progress
-                                        </option>
-
-
-                                        <option>
-                                            Completed
-                                        </option>
-
-
-                                        <option>
-                                            Cancelled
-                                        </option>
-
-
-                                        <option>
-                                            Postponed
-                                        </option>
-
-
-                                        <option>
-                                            Overdue
-                                        </option>
-
-
-
-                                    </select>
-
-
-
-                                </form>
-
-
-                                @endif
-
-
-
-
-
-                                @if(\App\Helpers\PermissionHelper::can('training-schedule.delete'))
-
-
-
-                                <form method="POST"
-                                    action="{{ route('training-schedules.destroy',$item->training_schedule_id) }}"
-                                    onsubmit="return confirm('Delete Schedule?')">
-
-
-                                    @csrf
-
-                                    @method('DELETE')
-
-
-
-                                    <button class="btn btn-danger btn-sm">
-
-
-                                        <i class="fas fa-trash"></i>
-
-
-                                    </button>
-
-
-                                </form>
-
-
-                                @endif
-
-
-                            </div>
-
-
-                        </td>
-
-
-
-                    </tr>
-
-
-                    @empty
-
-
-                    <tr>
-
-                        <td colspan="9" class="text-center text-danger">
-
-                            No Schedule Found
-
-                        </td>
-
-                    </tr>
-
-
-                    @endforelse
-
-
-
-                </tbody>
-
-
-            </table>
-
-
-            {{ $trainingSchedules->links() }}
-
-
+            </div>
         </div>
-
-
     </div>
-
-
-    </div>
-
-
 </x-app-layout>
