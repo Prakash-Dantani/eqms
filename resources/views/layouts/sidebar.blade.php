@@ -203,6 +203,15 @@ $isTrainingReportActive = request()->is('training-reports*');
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="{{ route('training-questions.index') }}"
+                                class="sidebar-submenu-link {{ request()->is('training-questions*') ? 'active' : '' }}">
+
+                                <i class="fas fa-question-circle nav-icon"></i>
+                                <span> Training Question</span>
+                            </a>
+                        </li>
+
                         <li>
                             <a href="{{ route('training-exams.index') }}"
                                 class="sidebar-submenu-link {{ request()->is('training-exams*') ? 'active' : '' }}">
@@ -303,14 +312,6 @@ $isTrainingReportActive = request()->is('training-reports*');
                         </li>
 
 
-                        <!-- <li class="nav-item">
-                            <a href="{{ route('training-questions.index') }}" class="nav-link">
-                                <i class="fas fa-question-circle nav-icon"></i>
-                                <p>
-                                    Training Questionnaire
-                                </p>
-                            </a>
-                        </li> -->
 
                     </ul>
                 </li>

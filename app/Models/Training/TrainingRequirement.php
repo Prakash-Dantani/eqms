@@ -3,6 +3,7 @@
 namespace App\Models\Training;
 
 
+use App\Models\Training\TrainingMaster;
 use Illuminate\Database\Eloquent\Model;
 
 

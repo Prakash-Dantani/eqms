@@ -217,48 +217,25 @@ class TrainingQuestionnaireController extends Controller
     /**
      * Attach Questions
      */
-    public function attachQuestions(
-
-        Request $request,
-
-        $id
-
-    )
+    public function attachQuestions(Request $request, $id)
     {
-
-
         $request->validate([
-
-
             'questions'=>
-
             'required|array'
-
-
         ]);
+        
+        $questions = $request->questions;
 
+        $questions = array_filter($questions, function ($question) {
+            return is_array($question) && array_key_exists('question_id', $question);
+        });
 
+        // Re-index keys if needed
+        $questions = array_values($questions);
 
-        $this->service->attachQuestions(
+        $this->service->attachQuestions($id, $questions);
 
-            $id,
-
-            $request->questions
-
-        );
-
-
-
-        return back()
-
-        ->with(
-
-            'success',
-
-            'Questions attached.'
-
-        );
-
+        return back()->with('success', 'Questions attached.');
 
     }
 

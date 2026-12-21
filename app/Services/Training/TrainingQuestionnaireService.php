@@ -228,106 +228,38 @@ class TrainingQuestionnaireService
     /**
      * Attach Questions
      */
-    public function attachQuestions(
-
-        $questionnaireId,
-
-        array $questions
-
-    )
+    public function attachQuestions($questionnaireId, array $questions)
     {
-
-
         DB::beginTransaction();
-
-
         try{
-
-
-            foreach(
-
-                $questions as $index=>$question
-
-            )
-
+            
+            foreach($questions as $index=>$question)
             {
-
-
                 TrainingQuestionnaireQuestion::updateOrCreate([
-
-
                     'questionnaire_id'=>
-
                     $questionnaireId,
-
-
-
                     'question_id'=>
-
                     $question['question_id']
-
-
-
                 ],[
-
-
                     'sequence_no'=>
-
                     $index+1,
-
-
-
                     'marks'=>
-
                     $question['marks'] ?? 1,
-
-
-
                     'is_mandatory'=>
-
                     $question['is_mandatory'] ?? 1,
-
-
-
                     'created_by'=>
-
                     Auth::id()
-
-
-
                 ]);
-
-
-
             }
-
-
-
 
             DB::commit();
 
-
-
-            return true;
-
-
-
+           return true;
         }
-
-        catch(\Exception $e)
-
-        {
-
-
+        catch(\Exception $e){
             DB::rollBack();
-
-
             throw $e;
-
-
         }
-
-
 
     }
 

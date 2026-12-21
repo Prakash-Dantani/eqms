@@ -282,33 +282,14 @@ class TrainingExamService
 
     }
 
-
-
-
-
-
-
     /**
      * Questionnaire Dropdown
      */
     public function getQuestionnaires()
     {
-
-        return TrainingQuestionnaire::where(
-
-            'status',
-
-            'Effective'
-
-        )
-        ->orderBy(
-            'questionnaire_id',
-            'DESC'
-        )
-        ->get();
-
+        return TrainingQuestionnaire::where('status', 'Effective')
+                ->orderBy('questionnaire_id', 'DESC')
+                ->get();
     }
-
-
 
 }

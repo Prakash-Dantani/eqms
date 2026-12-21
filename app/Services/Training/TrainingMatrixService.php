@@ -6,6 +6,7 @@ namespace App\Services\Training;
 use App\Models\Training\TrainingRequirement;
 use App\Models\Training\TrainingAllocation;
 use App\Models\Training\TrainingCertificate;
+use App\Models\Training\TrainingMaster;
 
 
 use Illuminate\Support\Facades\DB;

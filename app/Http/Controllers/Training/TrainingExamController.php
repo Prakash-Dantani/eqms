@@ -2,81 +2,35 @@
 
 namespace App\Http\Controllers\Training;
 
-
 use App\Http\Controllers\Controller;
-
 use App\Services\Training\TrainingExamService;
-
 use Illuminate\Http\Request;
-
-
 
 class TrainingExamController extends Controller
 {
-
     protected $service;
 
-
-
-    public function __construct(
-        TrainingExamService $service
-    )
-    {
-
+    public function __construct(TrainingExamService $service){
         $this->service=$service;
-
     }
-
-
-
-
-
-
 
     /**
      * Exam List
      */
     public function index(Request $request)
     {
-
-        $exams=$this->service->getAll(
-            $request->search
-        );
-
-
-        return view(
-            'training.exams.index',
-            compact('exams')
-        );
-
+        $exams=$this->service->getAll($request->search);
+        return view('training.exams.index', compact('exams'));
     }
-
-
-
-
-
-
-
 
     /**
      * Create Page
      */
     public function create()
     {
-
         $schedules=$this->service->getSchedules();
-
         $questionnaires=$this->service->getQuestionnaires();
-
-
-        return view(
-            'training.exams.create',
-            compact(
-                'schedules',
-                'questionnaires'
-            )
-        );
-
+        return view('training.exams.create', compact('schedules','questionnaires'));
     }
 
 
